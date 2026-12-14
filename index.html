@@ -161,10 +161,13 @@
     .card{padding-left:18px}
     .card p{max-width:none}
     .art{height:40vh}
-    .shot{--fw:min(330px,78vw)}
+    .shot{width:min(330px,80vw)}
     .grid2,.inv{grid-template-columns:1fr}
     .player{grid-template-columns:1fr}
     .nav ul{display:none}
+    .navcta .pill:not(.solid){display:none}
+    .brand{font-size:13px}
+    .navcta .pill{padding:9px 11px;font-size:10px}
     .sechead{flex-direction:column;align-items:flex-start;gap:8px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -395,7 +398,7 @@
     var i=[].indexOf.call(stages,st);
     var grow=clamp((p-0.58)/0.42,0,1);
     if(card){ card.style.opacity=o.toFixed(3); card.style.transform='translate3d('+(left?-x:x).toFixed(2)+'px,0,0)'; }
-    if(art){ art.style.transform='translate3d('+(exit*(left?-190:190)).toFixed(1)+'px,0,0)'; }
+    if(art){ var mx=window.innerWidth<=900?0:190; art.style.transform='translate3d('+(exit*(left?-mx:mx)).toFixed(1)+'px,0,0)'; }
     if(shot){
       var cap=Math.max(1,caps[i]||1.85);
       var s=Math.min(1+grow*0.85,cap);
