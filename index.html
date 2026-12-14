@@ -60,7 +60,7 @@
   .hero-art .glow{position:absolute;width:74%;height:64%;background:radial-gradient(circle,rgba(75,63,214,.55),rgba(75,63,214,0) 68%);filter:blur(40px)}
   .hero-shot{position:relative;width:min(520px,46vw);border:1px solid var(--line2);border-radius:3px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.62);background:#0a0908}
   .hero-shot img{display:block;width:100%;height:auto}
-  .hero-tag{position:absolute;right:-6px;top:-14px;background:var(--amber);color:#150f08;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:2px}
+  .hero-tag{position:absolute;right:10px;top:10px;z-index:2;background:var(--amber);color:#150f08;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:2px}
   .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
   .scrollcue i{display:block;width:1px;height:30px;background:linear-gradient(var(--amber),transparent);animation:cue 1.9s ease-in-out infinite}
   @keyframes cue{0%,100%{transform:scaleY(.3);opacity:.4}50%{transform:scaleY(1);opacity:1}}
@@ -253,7 +253,7 @@
         <div class="tags"><span>TensorFlow</span><span>Keras</span><span>Research</span></div>
         <a class="go" href="https://github.com/revron23/gait-abnormality-detection-cnn" target="_blank" rel="noopener">View case study <i></i></a>
       </div>
-      <div class="art"><div class="glow"></div><div class="shot" style="--fw:min(620px,48vw)"><img src="16-cv-figure.webp" alt="Five-fold cross-validation of the CNN" loading="lazy" decoding="async"><span class="cap">5-fold validation · Figure 4</span></div></div>
+      <div class="art"><div class="glow"></div><div class="shot" style="--fw:min(620px,48vw)"><img src="16-cv-figure.webp" alt="Five-fold cross-validation of the CNN" loading="lazy" decoding="async"><span class="cap">From the paper · Figure 4</span></div></div>
     </div>
     <div class="scenes"><b>01</b><b>02</b><b class="on">03</b><b>04</b></div>
     </div>
@@ -388,14 +388,14 @@
 
   function paint(st,p){
     var left=st.classList.contains('left');
-    var enter=clamp(p/0.22,0,1), exit=clamp((p-0.68)/0.20,0,1);
+    var enter=clamp(p/0.20,0,1), exit=clamp((p-0.60)/0.16,0,1);
     var o=enter>0?(1-exit):0;
     var x=(1-enter)*46 + exit*(left?46:-46);
     var card=st.querySelector('.card'), shot=st.querySelector('.shot'), glow=st.querySelector('.glow'), art=st.querySelector('.art');
     var i=[].indexOf.call(stages,st);
-    var grow=clamp((p-0.45)/0.55,0,1);
+    var grow=clamp((p-0.58)/0.42,0,1);
     if(card){ card.style.opacity=o.toFixed(3); card.style.transform='translate3d('+(left?-x:x).toFixed(2)+'px,0,0)'; }
-    if(art){ art.style.transform='translate3d('+(exit*(left?-260:260)).toFixed(1)+'px,0,0)'; }
+    if(art){ art.style.transform='translate3d('+(exit*(left?-190:190)).toFixed(1)+'px,0,0)'; }
     if(shot){
       var cap=Math.max(1,caps[i]||1.85);
       var s=Math.min(1+grow*0.85,cap);
