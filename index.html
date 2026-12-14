@@ -3,160 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Raghav Sharma — ML Engineer</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0c0b">
+<title>Raghav Sharma — Machine Learning Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f1e8d5; --paper2:#f8f2e4; --card:#fffdf7; --ink:#22346b; --ink2:#3c4a76;
-    --coral:#dd7a55; --coral2:#f0b9a3; --olive:#7d8a5c; --line:rgba(34,52,107,.16);
-    --display:'Anton','Arial Narrow',Impact,sans-serif;
-    --sans:'Inter Tight','Carlito','DejaVu Sans',system-ui,sans-serif;
-    --mono:'JetBrains Mono','DejaVu Sans Mono',ui-monospace,monospace;
-    --shadow:0 18px 40px rgba(52,42,20,.13), 0 2px 0 rgba(52,42,20,.06);
+    --bg:#0d0c0b; --bg2:#121110; --panel:#171412; --panel2:#1c1815;
+    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.20);
+    --text:#f6f1ec; --muted:#a89c93; --dim:#7c716a;
+    --amber:#f3a23c;
+    --a1:#4b3fd6; --a2:#0e8074; --a3:#c1461c; --a4:#7b2ea8;
+    --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+    --body:'Instrument Sans','Helvetica Neue',system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .wrap{width:min(1240px,92vw);margin:0 auto}
-  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
-  .display{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--amber);color:#0d0c0b}
+  .wrap{width:min(1280px,90vw);margin:0 auto}
+  .kick{font-family:var(--body);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+  .num{font-family:var(--display);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 
   /* ---------- nav ---------- */
-  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(241,232,213,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-  .brand .av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper2);display:grid;place-items:center;font-family:var(--display);font-size:13px;letter-spacing:0}
-  .nav ul{display:flex;gap:26px;list-style:none}
-  .nav a{color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 2px}
-  .nav a:hover{color:var(--coral)}
+  header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(13,12,11,.82);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.01em;text-transform:uppercase}
+  .brand .dot{width:9px;height:9px;background:var(--amber);border-radius:50%;display:block}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+  .nav a:hover{color:var(--text)}
   .navcta{display:flex;gap:8px}
-  .pill{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none}
-  .pill.solid{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
+  .pill{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 15px;border:1px solid var(--line2);color:var(--text);text-decoration:none;border-radius:2px;transition:border-color .2s,color .2s,background .2s}
+  .pill:hover{border-color:var(--text)}
+  .pill.solid{background:var(--amber);border-color:var(--amber);color:#150f08}
+  .pill.solid:hover{background:#ffb44f;border-color:#ffb44f}
 
-  /* ---------- intro ---------- */
-  .intro{position:relative;min-height:100vh;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:30px;padding:96px 0 40px}
-  .intro h1{font-size:clamp(64px,8.6vw,132px)}
-  .intro .role{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin:18px 0 16px;color:var(--ink2)}
-  .intro p{font-size:17px;line-height:1.55;max-width:34ch;color:var(--ink2)}
+  /* ---------- hero ---------- */
+  .intro{position:relative;min-height:100vh;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:40px;padding:110px 0 60px}
+  .intro h1{font-family:var(--display);font-weight:800;font-size:clamp(58px,7.4vw,118px);line-height:.86;letter-spacing:-.04em;text-transform:uppercase}
+  .intro .role{margin:20px 0 16px}
+  .intro p{font-size:17px;line-height:1.55;max-width:36ch;color:var(--muted)}
   .intro .cta{display:flex;gap:10px;margin-top:26px}
-  .mini{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;max-width:430px}
-  .mini div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13px}
-  .mini span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:40px;max-width:600px}
+  .stats div{padding:14px 12px 13px;border-radius:2px;border:1px solid rgba(255,255,255,.14)}
+  .stats div:nth-child(1){background:var(--a1)}
+  .stats div:nth-child(2){background:var(--a2)}
+  .stats div:nth-child(3){background:var(--a3)}
+  .stats div:nth-child(4){background:var(--a4)}
+  .stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,36px);line-height:1;letter-spacing:-.03em;color:#fff}
+  .stats span{display:block;margin-top:7px;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82);line-height:1.35}
   .hero-art{position:relative;display:grid;place-items:center;min-height:520px}
-  .plinth{position:absolute;width:min(520px,44vw);aspect-ratio:1.15/1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fdf8ea,#e8dcc2 70%);box-shadow:inset 0 -14px 26px rgba(120,100,60,.14),0 24px 50px rgba(90,74,40,.16)}
-  .hero-shot{position:relative;width:min(430px,40vw);border:7px solid var(--card);border-radius:4px;box-shadow:var(--shadow);transform:rotate(-2deg)}
-  .hero-shot img{display:block;width:100%;height:auto;border-radius:2px}
-  .scrollcue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
-  .scrollcue i{display:block;width:1px;height:26px;background:var(--ink);animation:cue 1.8s ease-in-out infinite}
-  @keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
-  .cloud{position:absolute;background:#fbf6ea;border-radius:100px;opacity:.85}
-  .cloud::before,.cloud::after{content:"";position:absolute;background:#fbf6ea;border-radius:50%}
-  .cloud::before{width:56%;height:150%;left:8%;bottom:18%}
-  .cloud::after{width:38%;height:120%;right:12%;bottom:22%}
-  .cloud.a{width:190px;height:52px;top:70px;left:6%}
-  .cloud.b{width:120px;height:38px;top:120px;right:12%}
-  .cloud.c{width:150px;height:44px;top:26px;right:34%}
-  .dash{position:absolute;left:-4%;bottom:8%;width:70%;height:2px;background:repeating-linear-gradient(90deg,var(--coral) 0 14px,transparent 14px 26px);opacity:.5;transform:rotate(-8deg)}
+  .hero-art .glow{position:absolute;width:74%;height:64%;background:radial-gradient(circle,rgba(75,63,214,.55),rgba(75,63,214,0) 68%);filter:blur(40px)}
+  .hero-shot{position:relative;width:min(520px,46vw);border:1px solid var(--line2);border-radius:3px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.62);background:#0a0908}
+  .hero-shot img{display:block;width:100%;height:auto}
+  .hero-tag{position:absolute;right:-6px;top:-14px;background:var(--amber);color:#150f08;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:2px}
+  .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .scrollcue i{display:block;width:1px;height:30px;background:linear-gradient(var(--amber),transparent);animation:cue 1.9s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.3);opacity:.4}50%{transform:scaleY(1);opacity:1}}
 
-  /* ---------- pinned scene ---------- */
-  .stage{position:relative}
-  .stage{height:170vh}
+  /* ---------- pinned scenes ---------- */
+  .stage{position:relative;height:170vh}
   .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;align-items:center}
-  .pin .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
-  .stage.right .pin .wrap{grid-template-columns:1fr 1fr}
-  .card{background:var(--card);border-radius:5px;padding:26px 26px 22px;box-shadow:var(--shadow);position:relative;z-index:2;max-width:430px;
-        will-change:transform,opacity}
-  .card::before{content:"";position:absolute;top:-9px;left:34px;width:64px;height:16px;background:var(--coral2);opacity:.85;transform:rotate(-2deg)}
-  .card .num{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
-  .card h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,3.2vw,46px);line-height:.94;margin:12px 0 8px}
-  .card .sub{font-size:13.5px;color:var(--ink2);margin-bottom:12px}
-  .card .metric{display:flex;align-items:baseline;gap:10px;margin:10px 0 12px}
-  .card .metric b{font-family:var(--display);font-size:44px;line-height:1;color:var(--coral)}
-  .card .metric span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);max-width:150px;line-height:1.5}
-  .card p{font-size:13.5px;line-height:1.62;color:#4a5064}
-  .card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
-  .card .tags span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:4px 7px;background:#f6efdf}
-  .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper2);background:var(--ink);padding:9px 13px;text-decoration:none}
-  .art{position:relative;z-index:1;display:grid;place-items:center;height:100vh;will-change:transform}
-  .plinth2{position:absolute;width:min(700px,54vw);aspect-ratio:1.12/1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fdf8ea,#e9dcc0 72%);box-shadow:inset 0 -16px 30px rgba(120,100,60,.15),0 26px 54px rgba(90,74,40,.15)}
-  .shot{position:relative;width:min(600px,46vw);border:8px solid var(--card);border-radius:4px;box-shadow:0 22px 44px rgba(52,42,20,.2);will-change:transform}
+  .pin .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:44px}
+  .card{position:relative;z-index:2;padding-left:26px;border-left:2px solid var(--accent);will-change:transform,opacity}
+  .card .idx{font-family:var(--display);font-weight:800;font-size:clamp(40px,4.4vw,62px);line-height:.8;letter-spacing:-.04em;color:var(--accent)}
+  .card .meta{display:flex;gap:12px;align-items:center;margin:14px 0 10px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .card .meta i{display:block;width:22px;height:1px;background:var(--line2)}
+  .card h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,2.9vw,42px);line-height:.94;letter-spacing:-.025em}
+  .card .sub{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .card .metric{margin:20px 0 4px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+  .card .metric b{font-family:var(--display);font-weight:800;font-size:clamp(52px,5.6vw,84px);line-height:.82;letter-spacing:-.045em;color:var(--accent);font-variant-numeric:tabular-nums}
+  .card .metric span{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);line-height:1.5;max-width:150px;padding-bottom:6px}
+  .card p{margin-top:16px;font-size:13.5px;line-height:1.65;color:var(--muted);max-width:42ch}
+  .card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+  .card .tags span{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);padding:5px 8px;border-radius:2px}
+  .card .go{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#150f08;background:var(--amber);padding:11px 15px;text-decoration:none;border-radius:2px}
+  .card .go:hover{background:#ffb44f}
+  .card .go i{display:block;width:14px;height:1px;background:currentColor;position:relative}
+  .card .go i::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 
+  .art{position:relative;z-index:1;display:grid;place-items:center;height:100vh;will-change:transform}
+  .art .glow{position:absolute;width:76%;height:62%;background:radial-gradient(circle,var(--glow,rgba(75,63,214,.45)),rgba(0,0,0,0) 68%);filter:blur(46px);will-change:transform}
+  .shot{position:relative;width:var(--fw,600px);max-width:100%;border:1px solid var(--line2);border-radius:3px;overflow:hidden;background:#0a0908;box-shadow:0 44px 90px rgba(0,0,0,.66);will-change:transform;transform-origin:50% 50%}
   .shot img{display:block;width:100%;height:auto}
-  .shot .cap{position:absolute;left:10px;bottom:-30px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-  .scenes{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;z-index:3;background:rgba(241,232,213,.92);border:1px solid rgba(20,30,70,.10);border-radius:20px;padding:3px 8px}
-  .scenes b{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:5px 8px;color:var(--ink2);border:1px solid transparent}
-  .scenes b.on{background:var(--ink);color:var(--paper2)}
+  .shot .cap{position:absolute;left:0;bottom:0;right:0;padding:9px 11px;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.86);background:linear-gradient(transparent,rgba(0,0,0,.78))}
+  .scenes{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;z-index:3;background:rgba(13,12,11,.88);border:1px solid var(--line);border-radius:2px;padding:4px}
+  .scenes b{font-family:var(--body);font-size:10px;font-weight:600;letter-spacing:.12em;padding:6px 9px;color:var(--dim);border-radius:1px}
+  .scenes b.on{background:var(--amber);color:#150f08}
 
   /* ---------- sections ---------- */
-  .sec{padding:92px 0}
-  .sechead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:30px}
-  .sechead h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(34px,4.4vw,60px);line-height:.9}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .pcard{background:var(--card);border-radius:5px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
-  .pcard .top{background:#f7f0df;padding:10px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
-  .pcard .top img{width:100%;height:150px;object-fit:cover;object-position:left top;border:3px solid #fff;box-shadow:0 6px 14px rgba(52,42,20,.12)}
-  .pcard .body{padding:14px 15px 16px}
-  .pcard .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-  .pcard h3{font-family:var(--display);text-transform:uppercase;font-size:24px;line-height:.98;margin:8px 0 6px}
-  .pcard .d{font-size:12.5px;color:var(--ink2);line-height:1.5}
-  .pcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
-  .pcard .tags span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:3px 6px;border-radius:3px;background:#f6efdf}
-  .pcard .go{margin-top:12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);text-decoration:none}
+  .sec{padding:96px 0}
+  .sechead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line2);padding-bottom:14px;margin-bottom:32px}
+  .sechead h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(32px,4.2vw,56px);line-height:.9;letter-spacing:-.03em}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+  .pcard .top{position:relative;height:170px;overflow:hidden;border-bottom:1px solid var(--line);background:#0a0908}
+  .pcard .top img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+  .pcard .body{padding:16px 18px 18px}
+  .pcard .meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+  .pcard h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:23px;line-height:.98;letter-spacing:-.02em;margin:10px 0 7px}
+  .pcard .d{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .pcard .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+  .pcard .tags span{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--muted);padding:4px 7px;border-radius:2px}
+  .pcard .go{margin-top:14px;display:inline-block;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(243,162,60,.4);padding-bottom:2px}
 
-  .player{display:grid;grid-template-columns:300px 1fr;gap:0;background:var(--card);border-radius:5px;box-shadow:var(--shadow);overflow:hidden}
-  .player .side{background:var(--ink);color:var(--paper2);padding:26px 22px;display:flex;flex-direction:column;justify-content:center}
-  .player .side .av{width:96px;height:96px;border-radius:4px;background:var(--coral);display:grid;place-items:center;font-family:var(--display);font-size:40px;color:var(--ink);margin-bottom:16px}
-  .player .side h3{font-family:var(--display);text-transform:uppercase;font-size:30px;line-height:.94;color:#f8f2e4}
-  .player .side p{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:10px;opacity:.85;line-height:1.8;color:#f8f2e4}
-  .player .main{padding:26px 28px}
-  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-  .facts div{background:#f7f0df;border-left:3px solid var(--coral);padding:9px 12px}
-  .facts span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+  .player{display:grid;grid-template-columns:300px 1fr;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .player .side{background:var(--a1);padding:28px 24px;display:flex;flex-direction:column;justify-content:center}
+  .player .side .av{width:88px;height:88px;border-radius:3px;background:var(--amber);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:34px;color:#150f08;margin-bottom:18px;letter-spacing:-.03em}
+  .player .side h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:28px;line-height:.94;letter-spacing:-.02em;color:#fff}
+  .player .side p{margin-top:12px;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;line-height:1.9;color:rgba(255,255,255,.8)}
+  .player .main{padding:28px 30px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  .facts div{background:var(--panel2);border-left:2px solid var(--amber);padding:10px 13px}
+  .facts span{display:block;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
   .facts b{font-size:13px;font-weight:600}
-  .player p{font-size:14px;line-height:1.65;color:#444a5e;margin-bottom:10px}
-  .focus{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}
+  .player .main p{font-size:14px;line-height:1.65;color:var(--muted);margin-bottom:11px}
+  .focus{display:flex;gap:30px;margin-top:18px;flex-wrap:wrap}
   .focus ul{list-style:none}
-  .focus li{font-size:12.5px;color:var(--ink2);padding:3px 0}
-  .focus li::before{content:"★";color:var(--coral);margin-right:7px;font-size:10px}
+  .focus li{font-size:12.5px;color:var(--muted);padding:4px 0 4px 16px;position:relative}
+  .focus li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;background:var(--amber)}
 
-  .quest{background:var(--card);border-radius:5px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px;border-left:4px solid var(--coral2)}
-  .quest .badge{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--coral2);color:var(--ink);padding:4px 8px;margin-bottom:10px}
-  .quest h3{font-family:var(--display);text-transform:uppercase;font-size:30px;line-height:.96}
-  .quest .when{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:6px 0 12px}
+  .quest{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--a3);padding:22px 24px;margin-bottom:14px}
+  .quest .badge{display:inline-block;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(243,162,60,.14);color:var(--amber);padding:5px 8px;margin-bottom:12px;border-radius:2px}
+  .quest h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:26px;line-height:.98;letter-spacing:-.02em}
+  .quest .when{margin:8px 0 14px;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
   .quest ul{list-style:none}
-  .quest li{font-size:13px;line-height:1.6;color:#4a5064;padding:4px 0 4px 24px;position:relative}
-  .quest li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border:1.5px solid var(--ink);border-radius:2px}
-  .quest li.done::before{background:var(--ink);border-color:var(--ink)}
+  .quest li{font-size:13px;line-height:1.6;color:var(--muted);padding:5px 0 5px 22px;position:relative}
+  .quest li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border:1px solid var(--amber);background:var(--amber);border-radius:1px}
 
-  .inv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .inv .box{background:var(--card);border-radius:5px;box-shadow:var(--shadow);padding:16px 18px}
-  .inv h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+  .inv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .inv .box{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+  .inv h4{font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
   .inv .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .inv .chips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;border:1px solid var(--line);background:#f6efdf;border-radius:3px;padding:5px 8px}
+  .inv .chips span{font-size:10px;font-weight:500;letter-spacing:.04em;border:1px solid var(--line);color:var(--text);padding:6px 9px;border-radius:2px}
 
-  .contact{padding:96px 0 40px;text-align:left}
-  .contact h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(48px,7.6vw,110px);line-height:.88}
-  .contact .links{display:flex;gap:34px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:26px;padding-top:16px}
-  .contact .links a{color:var(--ink);text-decoration:none;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:3px}
-  .contact .links small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
-  footer{padding:26px 0 40px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .contact{padding:100px 0 44px}
+  .contact h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(46px,7.2vw,104px);line-height:.86;letter-spacing:-.04em}
+  .contact .lede{margin-top:18px;font-size:16px;color:var(--muted);max-width:52ch}
+  .contact .links{display:flex;gap:36px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:30px;padding-top:20px}
+  .contact .links a{color:var(--text);text-decoration:none;font-size:14px;border-bottom:1px solid transparent;padding-bottom:3px;transition:color .2s,border-color .2s}
+  .contact .links a:hover{color:var(--amber);border-color:var(--amber)}
+  .contact .links small{display:block;font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 
   @media (max-width:900px){
-    .intro{grid-template-columns:1fr;min-height:auto;padding-top:86px}
-    .hero-art{min-height:340px}
-    .pin .wrap{grid-template-columns:1fr;gap:10px}
-    .pin{padding-top:72px}
-    .stage{height:150vh}
-    .card{max-width:none}
-    .shot{width:min(320px,72vw)}
-    .plinth2{width:min(350px,78vw)}
-    .art{height:38vh}
-    .grid3,.grid2,.inv{grid-template-columns:1fr}
+    .intro{grid-template-columns:1fr;min-height:auto;padding-top:96px}
+    .hero-art{min-height:320px;order:2}
+    .hero-shot{width:min(340px,80vw)}
+    .stats{grid-template-columns:1fr 1fr;max-width:none}
+    .pin{padding-top:70px}
+    .pin .wrap{grid-template-columns:1fr;gap:18px}
+    .stage{height:160vh}
+    .card{padding-left:18px}
+    .card p{max-width:none}
+    .art{height:40vh}
+    .shot{--fw:min(330px,78vw)}
+    .grid2,.inv{grid-template-columns:1fr}
     .player{grid-template-columns:1fr}
     .nav ul{display:none}
+    .sechead{flex-direction:column;align-items:flex-start;gap:8px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -167,130 +176,135 @@
 <body>
 
 <header><div class="wrap nav">
-  <div class="brand"><span class="av">RS</span> Raghav Sharma</div>
-  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#stack">Stack</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="brand"><span class="dot"></span> Raghav Sharma</div>
+  <ul><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
   <div class="navcta"><a class="pill" href="https://www.raghavportfolio.in/Raghav_Sharma_Resume_ATS_2026.pdf" target="_blank" rel="noopener">Résumé</a><a class="pill solid" href="#contact">Say hello</a></div>
 </div></header>
 
-
-<!-- intro -->
+<!-- hero -->
 <section class="wrap intro">
   <div>
-    <h1 class="display">Raghav<br>Sharma</h1>
-    <div class="role">Machine Learning Engineer · AI Engineer · Data Scientist</div>
-    <p>I build evaluated machine learning workflows, from messy data to dashboards people can actually read. Four projects, each with a measured result.</p>
+    <div class="kick">Machine learning engineer · India</div>
+    <h1 style="margin-top:18px">Raghav<br>Sharma</h1>
+    <p style="margin-top:22px">I build evaluated machine learning workflows, from messy data to dashboards people can actually read. Four projects, each with a measured result.</p>
     <div class="cta"><a class="pill solid" href="#work">Start the tour</a><a class="pill" href="#projects">All projects</a></div>
-    <div class="mini">
-      <div><span>Focus</span><b>Evaluated ML · explainability · dashboards</b></div>
-      <div><span>Education</span><b>B.Tech CSE AI &amp; ML, VIT Bhopal</b></div>
-      <div><span>CGPA</span><b>8.23</b></div>
+    <div class="stats">
+      <div><b>0.88</b><span>ROC-AUC · churn</span></div>
+      <div><b>0.8767</b><span>R² · 7-day forecast</span></div>
+      <div><b>95.57%</b><span>CNN accuracy</span></div>
+      <div><b>211K</b><span>Trades analysed</span></div>
     </div>
   </div>
   <div class="hero-art">
-    <div class="plinth"></div>
-    <div class="dash"></div>
-    <div class="hero-shot"><img src="https://www.raghavportfolio.in/projects/churn/churn_home.png" alt="Churn risk dashboard"></div>
+    <div class="glow"></div>
+    <div class="hero-shot"><span class="hero-tag">Live dashboard</span><img src="6-churn.webp" alt="Churn risk dashboard" width="2400" height="1330"></div>
   </div>
-  <div class="scrollcue"><span>Scroll to start</span><i></i></div>
+  <div class="scrollcue"><span>Scroll</span><i></i></div>
 </section>
 
 <!-- pinned scenes -->
 <div id="work">
-  <section class="stage left" data-scene="1">
+
+  <section class="stage left" data-scene="1" style="--accent:#4b3fd6;--glow:rgba(75,63,214,.5)">
     <div class="pin"><div class="wrap">
       <div class="card">
-        <div class="num"><span>01 / 04 — 2026</span><span>Predictive ML</span></div>
+        <div class="idx">01</div>
+        <div class="meta"><span>Predictive ML</span><i></i><span>2026</span></div>
         <h2>Customer Churn<br>Risk Scoring</h2>
         <div class="sub">Risk scores with reasons attached</div>
         <div class="metric"><b>0.88</b><span>ROC-AUC on held-out data</span></div>
         <p>10,000 customer records, engineered features, three models compared, a weighted ensemble shipped. SHAP sits behind every score so a retention team can see why.</p>
         <div class="tags"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>Streamlit</span></div>
-        <a class="go" href="https://github.com/revron23/bank-churn-risk-scoring" target="_blank" rel="noopener">View case study →</a>
+        <a class="go" href="https://github.com/revron23/bank-churn-risk-scoring" target="_blank" rel="noopener">View case study <i></i></a>
       </div>
-      <div class="art"><div class="plinth2"></div><div class="shot"><img src="https://www.raghavportfolio.in/projects/churn/churn_home.png" alt=""><span class="cap">Live dashboard</span></div></div>
+      <div class="art"><div class="glow"></div><div class="shot" style="--fw:min(600px,46vw)"><img src="6-churn.webp" alt="Churn risk dashboard" loading="lazy" decoding="async"><span class="cap">Live dashboard</span></div></div>
     </div>
     <div class="scenes"><b class="on">01</b><b>02</b><b>03</b><b>04</b></div>
     </div>
   </section>
 
-  <section class="stage right" data-scene="2">
+  <section class="stage right" data-scene="2" style="--accent:#0e8074;--glow:rgba(14,128,116,.5)">
     <div class="pin"><div class="wrap">
-      <div class="art"><div class="plinth2"></div><div class="shot"><img src="https://www.raghavportfolio.in/projects/uac/uac_prediction.png" alt=""><span class="cap">7-day forecast</span></div></div>
+      <div class="art"><div class="glow"></div><div class="shot" style="--fw:min(500px,40vw)"><img src="11-uac.webp" alt="Capacity forecast dashboard" loading="lazy" decoding="async"><span class="cap">7-day forecast</span></div></div>
       <div class="card">
-        <div class="num"><span>02 / 04 — 2026</span><span>Forecasting</span></div>
+        <div class="idx">02</div>
+        <div class="meta"><span>Forecasting</span><i></i><span>2026</span></div>
         <h2>Capacity &amp;<br>Care Load</h2>
         <div class="sub">Pressure, forecast seven days out</div>
         <div class="metric"><b>0.8767</b><span>R² · 7-day horizon</span></div>
         <p>A Random Forest forecast over operational care-flow features, wrapped in a dashboard with KPI monitoring, pressure anomalies, backlog flow and scenario simulation. MAE 27.82, RMSE 33.83.</p>
         <div class="tags"><span>Random Forest</span><span>Streamlit</span><span>Pandas</span></div>
-        <a class="go" href="https://github.com/revron23/system-capacity-and-care-load-analytics-for-unaccompanied-children" target="_blank" rel="noopener">View case study →</a>
+        <a class="go" href="https://github.com/revron23/system-capacity-and-care-load-analytics-for-unaccompanied-children" target="_blank" rel="noopener">View case study <i></i></a>
       </div>
     </div>
     <div class="scenes"><b>01</b><b class="on">02</b><b>03</b><b>04</b></div>
     </div>
   </section>
 
-  <section class="stage left" data-scene="3">
+  <section class="stage left" data-scene="3" style="--accent:#c1461c;--glow:rgba(193,70,28,.5)">
     <div class="pin"><div class="wrap">
       <div class="card">
-        <div class="num"><span>03 / 04 — 2024</span><span>Computer vision</span></div>
+        <div class="idx">03</div>
+        <div class="meta"><span>Computer vision</span><i></i><span>2024</span></div>
         <h2>Gait Abnormality<br>Detection</h2>
         <div class="sub">A CNN against four baselines</div>
         <div class="metric"><b>95.57%</b><span>Accuracy · 0.98 F1</span></div>
         <p>Ground reaction force gait data under 5-fold validation. The CNN finished 4.6 points ahead of the best classical baseline, logistic regression at 90.95%, and the write-up documents the method and the failures.</p>
         <div class="tags"><span>TensorFlow</span><span>Keras</span><span>Research</span></div>
-        <a class="go" href="https://github.com/revron23/gait-abnormality-detection-cnn" target="_blank" rel="noopener">View case study →</a>
+        <a class="go" href="https://github.com/revron23/gait-abnormality-detection-cnn" target="_blank" rel="noopener">View case study <i></i></a>
       </div>
-      <div class="art"><div class="plinth2"></div><div class="shot"><img src="https://www.raghavportfolio.in/projects/gait/gait_training_validation.png" alt=""><span class="cap">Training &amp; validation</span></div></div>
+      <div class="art"><div class="glow"></div><div class="shot" style="--fw:min(620px,48vw)"><img src="16-cv-figure.webp" alt="Five-fold cross-validation of the CNN" loading="lazy" decoding="async"><span class="cap">5-fold validation · Figure 4</span></div></div>
     </div>
     <div class="scenes"><b>01</b><b>02</b><b class="on">03</b><b>04</b></div>
     </div>
   </section>
 
-  <section class="stage right" data-scene="4">
+  <section class="stage right" data-scene="4" style="--accent:#7b2ea8;--glow:rgba(123,46,168,.5)">
     <div class="pin"><div class="wrap">
-      <div class="art"><div class="plinth2"></div><div class="shot"><img src="https://www.raghavportfolio.in/projects/bitcoin/bitcoin_symbol_regime_heatmap.png" alt=""><span class="cap">Sentiment regimes</span></div></div>
+      <div class="art"><div class="glow"></div><div class="shot" style="--fw:min(640px,48vw)"><img src="13-bitcoin.webp" alt="Performance by sentiment regime" loading="lazy" decoding="async"><span class="cap">Sentiment regimes</span></div></div>
       <div class="card">
-        <div class="num"><span>04 / 04 — 2026</span><span>Data analysis</span></div>
+        <div class="idx">04</div>
+        <div class="meta"><span>Data analysis</span><i></i><span>2026</span></div>
         <h2>Bitcoin Sentiment<br>Study</h2>
         <div class="sub">Read as risk, not as signal</div>
-        <div class="metric"><b>211K</b><span>Trades analyzed</span></div>
+        <div class="metric"><b>211K</b><span>Trades analysed</span></div>
         <p>211,218 matched trades across 32 accounts, 246 symbols and 480 trading dates, split by sentiment regime, with Mann-Whitney, Welch t and chi-square tests plus HC3 robust OLS.</p>
         <div class="tags"><span>Statsmodels</span><span>HC3 OLS</span><span>Report</span></div>
-        <a class="go" href="https://github.com/revron23/bitcoin-sentiment-analysis" target="_blank" rel="noopener">Read the report →</a>
+        <a class="go" href="https://github.com/revron23/bitcoin-sentiment-analysis" target="_blank" rel="noopener">Read the report <i></i></a>
       </div>
     </div>
     <div class="scenes"><b>01</b><b>02</b><b>03</b><b class="on">04</b></div>
     </div>
   </section>
+
 </div>
 
 <!-- all projects -->
 <section class="wrap sec" id="projects">
-  <div class="sechead"><h2>All projects</h2><div class="lbl">Four documented · 2024 — 2026</div></div>
+  <div class="sechead"><h2>All projects</h2><div class="kick">Four documented · 2024 — 2026</div></div>
   <div class="grid2">
-    <article class="pcard"><div class="top"><img src="https://www.raghavportfolio.in/projects/churn/churn_home.png" alt=""></div>
+    <article class="pcard"><div class="top"><img src="6-churn.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="body"><div class="meta"><span>Main project</span><span>2026</span></div><h3>Churn Risk Scoring</h3>
       <div class="d">Weighted ensemble over 10,000 records with SHAP explanations and a what-if simulator.</div>
-      <div class="tags"><span>XGBoost</span><span>SHAP</span><span>Streamlit</span></div><a class="go" href="https://github.com/revron23/bank-churn-risk-scoring" target="_blank" rel="noopener">Case study →</a></div></article>
-    <article class="pcard"><div class="top"><img src="https://www.raghavportfolio.in/projects/uac/uac_prediction.png" alt=""></div>
+      <div class="tags"><span>XGBoost</span><span>SHAP</span><span>Streamlit</span></div><a class="go" href="https://github.com/revron23/bank-churn-risk-scoring" target="_blank" rel="noopener">Case study</a></div></article>
+    <article class="pcard"><div class="top"><img src="11-uac.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="body"><div class="meta"><span>Main project</span><span>2026</span></div><h3>Capacity Analytics</h3>
       <div class="d">Seven-day arrival forecast with KPI monitoring, pressure anomalies and scenario simulation.</div>
-      <div class="tags"><span>Random Forest</span><span>Pandas</span></div><a class="go" href="https://github.com/revron23/system-capacity-and-care-load-analytics-for-unaccompanied-children" target="_blank" rel="noopener">Case study →</a></div></article>
-    <article class="pcard"><div class="top"><img src="https://www.raghavportfolio.in/projects/gait/gait_training_validation.png" alt=""></div>
+      <div class="tags"><span>Random Forest</span><span>Pandas</span></div><a class="go" href="https://github.com/revron23/system-capacity-and-care-load-analytics-for-unaccompanied-children" target="_blank" rel="noopener">Case study</a></div></article>
+    <article class="pcard"><div class="top"><img src="16-cv-figure.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="body"><div class="meta"><span>Research</span><span>2024</span></div><h3>Gait CNN</h3>
       <div class="d">Four models compared under 5-fold validation; the CNN leads at 95.57% and 0.98 F1.</div>
-      <div class="tags"><span>TensorFlow</span><span>Keras</span></div><a class="go" href="https://github.com/revron23/gait-abnormality-detection-cnn" target="_blank" rel="noopener">Case study →</a></div></article>
-    <article class="pcard"><div class="top"><img src="https://www.raghavportfolio.in/projects/bitcoin/bitcoin_symbol_regime_heatmap.png" alt=""></div>
+      <div class="tags"><span>TensorFlow</span><span>Keras</span></div><a class="go" href="https://github.com/revron23/gait-abnormality-detection-cnn" target="_blank" rel="noopener">Case study</a></div></article>
+    <article class="pcard"><div class="top"><img src="13-bitcoin.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="body"><div class="meta"><span>Report</span><span>2026</span></div><h3>Bitcoin Sentiment</h3>
       <div class="d">211,218 trades across sentiment regimes, framed as risk context rather than trading signals.</div>
-      <div class="tags"><span>Statsmodels</span><span>EDA</span></div><a class="go" href="https://github.com/revron23/bitcoin-sentiment-analysis" target="_blank" rel="noopener">Read the report →</a></div></article>
+      <div class="tags"><span>Statsmodels</span><span>EDA</span></div><a class="go" href="https://github.com/revron23/bitcoin-sentiment-analysis" target="_blank" rel="noopener">Read the report</a></div></article>
   </div>
 </section>
 
 <!-- about -->
 <section class="wrap sec" id="about">
-  <div class="sechead"><h2>Player card</h2><div class="lbl">About</div></div>
+  <div class="sechead"><h2>Player card</h2><div class="kick">About</div></div>
   <div class="player">
     <div class="side"><div class="av">RS</div><h3>Raghav<br>Sharma</h3><p>Machine learning<br>engineer · India</p></div>
     <div class="main">
@@ -312,24 +326,24 @@
 
 <!-- experience -->
 <section class="wrap sec" id="experience">
-  <div class="sechead"><h2>Experience</h2><div class="lbl">Two internships · 2026</div></div>
+  <div class="sechead"><h2>Experience</h2><div class="kick">Two internships · 2026</div></div>
   <div class="quest">
     <span class="badge">Internship</span>
     <h3>AI / ML Intern — Evoastra Ventures</h3>
     <div class="when">Feb 2026 — Mar 2026 · Remote</div>
-    <ul><li class="done">ML experimentation across 4+ datasets, every run recorded for reproducibility.</li><li class="done">One preprocessing pipeline reused across datasets so results stayed comparable.</li><li class="done">Models evaluated on accuracy, precision, recall and F1.</li></ul>
+    <ul><li>ML experimentation across 4+ datasets, every run recorded for reproducibility.</li><li>One preprocessing pipeline reused across datasets so results stayed comparable.</li><li>Models evaluated on accuracy, precision, recall and F1.</li></ul>
   </div>
   <div class="quest">
     <span class="badge">Internship</span>
     <h3>Machine Learning Intern — Unified Mentor</h3>
     <div class="when">Jan 2026 — May 2026 · Remote</div>
-    <ul><li class="done">ML workflows across 5+ datasets, feature engineering through evaluation.</li><li class="done">10,000+ records analysed across three training rounds to stabilise the model.</li></ul>
+    <ul><li>ML workflows across 5+ datasets, feature engineering through evaluation.</li><li>10,000+ records analysed across three training rounds to stabilise the model.</li></ul>
   </div>
 </section>
 
 <!-- stack -->
 <section class="wrap sec" id="stack">
-  <div class="sechead"><h2>Inventory</h2><div class="lbl">18 tools in use</div></div>
+  <div class="sechead"><h2>Inventory</h2><div class="kick">18 tools in use</div></div>
   <div class="inv">
     <div class="box"><h4>ML &amp; modeling</h4><div class="chips"><span>Classification</span><span>Regression</span><span>Random Forest</span><span>XGBoost</span><span>Cross-validation</span><span>Feature engineering</span></div></div>
     <div class="box"><h4>Deep learning</h4><div class="chips"><span>CNNs</span><span>TensorFlow</span><span>Keras</span><span>Embeddings</span><span>NLP</span></div></div>
@@ -340,7 +354,7 @@
 <!-- contact -->
 <section class="wrap contact" id="contact">
   <h2>Say hello</h2>
-  <p style="margin-top:16px;font-size:16px;color:var(--ink2);max-width:52ch">Open to AI/ML engineering, machine learning, data science and applied AI roles. Fastest ways to reach me:</p>
+  <p class="lede">Open to AI/ML engineering, machine learning, data science and applied AI roles. Fastest ways to reach me:</p>
   <div class="links">
     <a href="mailto:raghav140476@gmail.com"><small>Email</small>raghav140476@gmail.com</a>
     <a href="tel:+919079211233"><small>Phone</small>+91 9079211233</a>
@@ -350,58 +364,79 @@
   </div>
 </section>
 
-<footer class="wrap"><span>Raghav Sharma · ML Engineer</span><span>Built 2026</span></footer>
+<footer class="wrap"><span>Raghav Sharma · ML engineer</span><span>Built 2026</span></footer>
 
 <script>
 (function(){
   var stages=[].slice.call(document.querySelectorAll('.stage'));
-  var navLinks=[].slice.call(document.querySelectorAll('.nav a'));
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ticking=false;
+  var ticking=false, caps={};
 
   function clamp(v,a,b){return v<a?a:v>b?b:v}
 
-  function update(){
-    var vh=window.innerHeight, y=window.scrollY;
-    stages.forEach(function(st){
-      var r=st.getBoundingClientRect();
-      var top=r.top+y, h=st.offsetHeight-vh;
-      var p=clamp((y-top)/h,0,1);
-      paint(st,p);
-      var idx=[].indexOf.call(stages,st);
-      st.querySelectorAll('.scenes b').forEach(function(b,j){ b.classList.toggle('on', j===idx); });
+  /* how far an image may grow before it renders bigger than its own pixels */
+  function measure(){
+    var dpr=window.devicePixelRatio||1;
+    stages.forEach(function(st,i){
+      var shot=st.querySelector('.shot'), img=st.querySelector('.shot img');
+      if(!shot||!img||!img.naturalWidth){ caps[i]=1.85; return; }
+      var shown=shot.clientWidth||1;
+      caps[i]=img.naturalWidth/(shown*dpr);
     });
-    ticking=false;
+    window.__caps=caps;
   }
 
   function paint(st,p){
     var left=st.classList.contains('left');
     var enter=clamp(p/0.22,0,1), exit=clamp((p-0.68)/0.20,0,1);
-    var o=(1-exit)*(enter>0?1:0);
+    var o=enter>0?(1-exit):0;
     var x=(1-enter)*46 + exit*(left?46:-46);
-    var card=st.querySelector('.card'), shot=st.querySelector('.shot'), plinth=st.querySelector('.plinth2');
+    var card=st.querySelector('.card'), shot=st.querySelector('.shot'), glow=st.querySelector('.glow'), art=st.querySelector('.art');
+    var i=[].indexOf.call(stages,st);
     var grow=clamp((p-0.45)/0.55,0,1);
-    if(card){ card.style.opacity=o; card.style.transform='translate3d('+(left?-x:x).toFixed(2)+'px,0,0)'; }
-    var art=st.querySelector('.art');
-    if(art){ art.style.transform='translate3d('+(exit*(left?-300:300)).toFixed(1)+'px,0,0)'; }
-    if(plinth){ plinth.style.transform='scale('+(1+grow*0.35).toFixed(3)+')'; }
-    if(shot){ shot.style.transform='scale('+(1+grow*0.85).toFixed(3)+') rotate('+(left?-1.5:1.5)+'deg) translate3d(0,'+(p*-26).toFixed(2)+'px,0)'; }
+    if(card){ card.style.opacity=o.toFixed(3); card.style.transform='translate3d('+(left?-x:x).toFixed(2)+'px,0,0)'; }
+    if(art){ art.style.transform='translate3d('+(exit*(left?-260:260)).toFixed(1)+'px,0,0)'; }
+    if(shot){
+      var cap=Math.max(1,caps[i]||1.85);
+      var s=Math.min(1+grow*0.85,cap);
+      shot.style.transform='scale('+s.toFixed(4)+') rotate('+(left?-1.1:1.1)+'deg)';
+    }
+    if(glow){ glow.style.transform='scale('+(1+grow*0.5).toFixed(3)+')'; glow.style.opacity=(0.5+grow*0.5).toFixed(3); }
+  }
+
+  function update(){
+    var vh=window.innerHeight, y=window.scrollY;
+    stages.forEach(function(st,i){
+      var r=st.getBoundingClientRect();
+      var top=r.top+y, h=st.offsetHeight-vh;
+      var p=clamp((y-top)/h,0,1);
+      paint(st,p);
+      var bs=st.querySelectorAll('.scenes b');
+      for(var j=0;j<bs.length;j++){ bs[j].className=(j===i?'on':''); }
+    });
+    ticking=false;
   }
 
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
   window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
+  window.addEventListener('resize',function(){ measure(); onScroll(); });
+  window.addEventListener('load',function(){ measure(); update(); });
+  document.querySelectorAll('.shot img').forEach(function(img){
+    if(img.complete&&img.naturalWidth){ measure(); } else { img.addEventListener('load',function(){ measure(); update(); }); }
+  });
+  measure();
   update();
   window.__paint=paint;
 
-  // keyboard: jump between beats with arrows
   var anchors=[document.querySelector('.intro')].concat(stages).concat([document.querySelector('#projects')]);
   window.addEventListener('keydown',function(e){
     if(reduce) return;
-    var idx=0, best=1e9;
+    var idx=0,best=1e9;
     anchors.forEach(function(a,i){ var d=Math.abs(a.getBoundingClientRect().top); if(d<best){best=d;idx=i;} });
-    if(e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); var t=anchors[Math.min(idx+1,anchors.length-1)]; window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:'smooth'}); }
-    if(e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); var t2=anchors[Math.max(idx-1,0)]; window.scrollTo({top:t2.getBoundingClientRect().top+window.scrollY,behavior:'smooth'}); }
+    var t;
+    if(e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); t=anchors[Math.min(idx+1,anchors.length-1)]; }
+    if(e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); t=anchors[Math.max(idx-1,0)]; }
+    if(t){ window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY,behavior:'smooth'}); }
   });
 })();
 </script>
